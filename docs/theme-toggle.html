@@ -1,0 +1,8 @@
+<button id="theme-toggle" type="button" aria-label="Перемкнути тему">Тема</button>
+<script>
+(function(){var r=document.documentElement,k="lbcg-theme",b=document.getElementById("theme-toggle");
+var s=localStorage.getItem(k);if(s)r.setAttribute("data-theme",s);
+function cur(){return r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function lab(){b.textContent=cur()==="dark"?"Світла тема":"Темна тема"}
+lab();b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",n);localStorage.setItem(k,n);lab()})})();
+</script>

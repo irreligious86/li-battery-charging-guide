@@ -138,10 +138,23 @@ BU-409 (4.20 В ±50 мВ для Li-ion, 3.65 В для LiFePO4).</p>
 4.40 В. Це підтверджує, що 4.35 В є нормою саме для LiHV, а не для
 звичайного LiPo.</li>
 </ol>
+<figure>
+<img src="docs/img/voltage.svg"
+alt="Робочі діапазони напруги на банку: Li-ion, LiPo, LiHV, LiFePO4." />
+<figcaption aria-hidden="true">Робочі діапазони напруги на банку:
+Li-ion, LiPo, LiHV, LiFePO4.</figcaption>
+</figure>
 <p>Типова причина такого перезаряду: у зарядці вибрано режим LiHV для
 звичайного паку. Ознаки біди: нагрів, здуття, хімічний запах,
 шипіння.</p>
 <h1 id="струм-заряду">2. Струм заряду</h1>
+<figure>
+<img src="docs/img/cccv.svg"
+alt="Профіль заряду CC/CV: напруга росте до 4.20 В на постійному струмі, далі струм спадає на постійній напрузі (схема, не виміряні дані)." />
+<figcaption aria-hidden="true">Профіль заряду CC/CV: напруга росте до
+4.20 В на постійному струмі, далі струм спадає на постійній напрузі
+(схема, не виміряні дані).</figcaption>
+</figure>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -229,6 +242,12 @@ BU-409 (4.20 В ±50 мВ для Li-ion, 3.65 В для LiFePO4).</p>
 </tr>
 </tbody>
 </table>
+<figure>
+<img src="docs/img/temperature.svg"
+alt="Температурні діапазони заряду (BU-410) і розряду (даташити LiPol LP401529 і Samsung 30Q)." />
+<figcaption aria-hidden="true">Температурні діапазони заряду (BU-410) і
+розряду (даташити LiPol LP401529 і Samsung 30Q).</figcaption>
+</figure>
 <p>Діапазони заряду в даташитах відрізняються, тому перевіряй свою
 банку:</p>
 <ul>
@@ -279,6 +298,12 @@ BU-409 (4.20 В ±50 мВ для Li-ion, 3.65 В для LiFePO4).</p>
 <p>На холоді внутрішній опір росте, а ємність падає. За BU-501,
 акумулятор, який при 27 °C дає 100 % ємності, при −18 °C зазвичай віддає
 лише близько 50 %. Ємність повертається, коли банка зігрівається.</p>
+<figure>
+<img src="docs/img/capacity-cold.svg"
+alt="Доступна ємність при +27 °C і −18 °C за BU-501." />
+<figcaption aria-hidden="true">Доступна ємність при +27 °C і −18 °C за
+BU-501.</figcaption>
+</figure>
 <h1 id="практика-6s-у-холоді">5. Практика: 6S у холоді</h1>
 <ol type="1">
 <li>Занеси пак у тепло і дай йому зігрітися до кімнатної температури,
@@ -322,5 +347,13 @@ Battery Voltage Chart Per Cell</a></li>
 </ul>
 <p>Ця довідка зведена з наведених джерел станом на 20.12.2026 і не
 замінює даташит конкретного акумулятора.</p>
+<button id="theme-toggle" type="button" aria-label="Перемкнути тему">Тема</button>
+<script>
+(function(){var r=document.documentElement,k="lbcg-theme",b=document.getElementById("theme-toggle");
+var s=localStorage.getItem(k);if(s)r.setAttribute("data-theme",s);
+function cur(){return r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function lab(){b.textContent=cur()==="dark"?"Світла тема":"Темна тема"}
+lab();b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",n);localStorage.setItem(k,n);lab()})})();
+</script>
 </body>
 </html>
