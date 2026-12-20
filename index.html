@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="uk" xml:lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Заряд і експлуатація Li-ion та LiPo акумуляторів</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs/style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Заряд і експлуатація Li-ion та LiPo акумуляторів</h1>
+<p class="subtitle">Температура, струм, напруга: межі з першоджерел</p>
+<p class="date">20 грудня 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">����������</h2>
+<ul>
+<li><a href="#коротко" id="toc-коротко">Коротко</a></li>
+<li><a href="#напруга-заряду-і-розряду"
+id="toc-напруга-заряду-і-розряду">1. Напруга заряду і розряду</a></li>
+<li><a href="#струм-заряду" id="toc-струм-заряду">2. Струм
+заряду</a></li>
+<li><a href="#температура-заряду" id="toc-температура-заряду">3.
+Температура заряду</a></li>
+<li><a href="#температура-експлуатації-розряду-і-зберігання"
+id="toc-температура-експлуатації-розряду-і-зберігання">4. Температура
+експлуатації (розряду) і зберігання</a></li>
+<li><a href="#практика-6s-у-холоді" id="toc-практика-6s-у-холоді">5.
+Практика: 6S у холоді</a></li>
+<li><a href="#джерела" id="toc-джерела">Джерела</a></li>
+</ul>
+</nav>
+<h1 id="коротко">Коротко</h1>
+<ul>
+<li><strong>Напруга заряду звичайного Li-ion і LiPo: 4.20 В на банку,
+допуск ±0.05 В.</strong> Для 6S це 25.2 В. 4.35 В на банку дозволено
+тільки банкам, які виробник прямо маркує як високовольтні (LiHV).</li>
+<li><strong>Нижче 0 °C заряджати заборонено.</strong> Від 0 до 5 °C
+тільки зниженим струмом. Від 5 до 45 °C звичайний заряд.</li>
+<li><strong>Заряд іде в два етапи (CC/CV):</strong> спочатку постійний
+струм до 4.20 В, потім постійна напруга, поки струм не впаде до 3–5 %
+від ємності.</li>
+<li><strong>Стандартний струм заряду в даташитах: 0.5C.</strong>
+Максимальний вказує даташит конкретної банки, зазвичай близько 1C.</li>
+<li><strong>Розряджати можна в ширшому діапазоні, зазвичай від −20 до
++60 °C,</strong> але на морозі ємність помітно падає.</li>
+</ul>
+<p>Головне джерело для конкретного акумулятора завжди його даташит.
+Таблиці нижче показують типові значення з даташитів і з Battery
+University.</p>
+<h1 id="напруга-заряду-і-розряду">1. Напруга заряду і розряду</h1>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Тип банки</th>
+<th>Номінальна, В</th>
+<th>Макс. напруга заряду, В</th>
+<th>Кінцева напруга розряду, В</th>
+<th>6S повний заряд, В</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Li-ion (NMC, NCA, LCO), напр. Samsung 18650</td>
+<td>3.6</td>
+<td>4.20 ± 0.05</td>
+<td>2.5</td>
+<td>25.2</td>
+</tr>
+<tr class="even">
+<td>LiPo звичайний</td>
+<td>3.7</td>
+<td>4.20 ± 0.05</td>
+<td>2.75–3.0</td>
+<td>25.2</td>
+</tr>
+<tr class="odd">
+<td>LiHV (високовольтний LiPo)</td>
+<td>3.8</td>
+<td>4.35 (абсолютний максимум 4.40)</td>
+<td>3.0</td>
+<td>26.1</td>
+</tr>
+<tr class="even">
+<td>LiFePO4, для порівняння</td>
+<td>3.2</td>
+<td>3.65</td>
+<td>залежить від банки</td>
+<td>21.9</td>
+</tr>
+</tbody>
+</table>
+<p>Джерела рядків: Samsung INR18650-30Q і INR18650-25R (4.20 ± 0.05 В,
+кінець розряду 2.5 В); даташит LiPol Battery LP401529 (4.2 В ±50 мВ,
+кінець розряду 2.75 В); даташит Grepow GRP333736 3.8 В (4.35 В,
+абсолютний максимум 4.40 В, кінець розряду 3.0 В); Battery University
+BU-409 (4.20 В ±50 мВ для Li-ion, 3.65 В для LiFePO4).</p>
+<h2 id="чому-4.35-в-на-банку-для-звичайного-lipo-це-порушення">Чому 4.35
+В на банку для звичайного LiPo це порушення</h2>
+<ol type="1">
+<li><strong>Даташит звичайного LiPo</strong> обмежує заряд значенням 4.2
+В ±50 мВ, тобто верхня межа 4.25 В. 4.35 В виходить за неї на 0.10
+В.</li>
+<li><strong>Battery University (BU-409):</strong> перевищення вказаної
+напруги навантажує акумулятор і знижує безпеку. Тривалий заряд понад
+4.30 В банки, розрахованої на 4.20 В, осаджує металічний літій на аноді,
+підвищує тиск у банці і може призвести до викиду газу або пожежі.</li>
+<li><strong>HobbyKing:</strong> 4.20 В названо звичайною межею повного
+заряду стандартного LiPo, з прямою вимогою не заряджати вище 4.2 В на
+банку, якщо пак не маркований як LiHV.</li>
+<li><strong>Даташит LiHV-банки (Grepow, 3.8 В номінал)</strong> дає 4.35
+В тільки для банки, розрахованої на цю напругу, і забороняє заряд вище
+4.40 В. Це підтверджує, що 4.35 В є нормою саме для LiHV, а не для
+звичайного LiPo.</li>
+</ol>
+<p>Типова причина такого перезаряду: у зарядці вибрано режим LiHV для
+звичайного паку. Ознаки біди: нагрів, здуття, хімічний запах,
+шипіння.</p>
+<h1 id="струм-заряду">2. Струм заряду</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Параметр</th>
+<th>Значення</th>
+<th>Звідки</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Метод заряду</td>
+<td>CC/CV: постійний струм, потім постійна напруга 4.20 В</td>
+<td>BU-409, даташити Samsung</td>
+</tr>
+<tr class="even">
+<td>Стандартний струм</td>
+<td>0.5C (30Q: 1.5 А при 3.0 А·год; 25R: 1.25 А при 2.5 А·год; LP401529:
+75 мА при 150 мА·год)</td>
+<td>даташити</td>
+</tr>
+<tr class="odd">
+<td>Максимальний струм</td>
+<td>за даташитом: 30Q 4 А (≈1.3C), 25R 4 А (1.6C), LP401529 150 мА
+(1C)</td>
+<td>даташити</td>
+</tr>
+<tr class="even">
+<td>Рекомендовано для довшого ресурсу</td>
+<td>0.8C або менше; для енергетичних банок 0.5–1C</td>
+<td>BU-409</td>
+</tr>
+<tr class="odd">
+<td>Кінець заряду</td>
+<td>струм впав до 3–5 % ємності; у даташитах 100–150 мА</td>
+<td>BU-409, даташити Samsung</td>
+</tr>
+<tr class="even">
+<td>Підзаряд малим струмом (trickle)</td>
+<td>не застосовується: постійний підзаряд може осаджувати літій</td>
+<td>BU-409</td>
+</tr>
+</tbody>
+</table>
+<p>C означає струм, чисельно рівний ємності: для паку 1300 мА·год 1C =
+1.3 А, 0.5C = 0.65 А.</p>
+<h1 id="температура-заряду">3. Температура заряду</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Температура банки</th>
+<th>Що можна</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нижче 0 °C</td>
+<td>Заряд заборонено</td>
+<td>BU-410: «No charge permitted below freezing»</td>
+</tr>
+<tr class="even">
+<td>0…5 °C</td>
+<td>Тільки зниженим струмом</td>
+<td>BU-410: «Below 5°C, the charge current should be reduced»</td>
+</tr>
+<tr class="odd">
+<td>5…45 °C</td>
+<td>Звичайний і швидкий заряд</td>
+<td>BU-410: «Li-ion can be fast charged from 5°C to 45°C»</td>
+</tr>
+<tr class="even">
+<td>Вище 45 °C</td>
+<td>Не заряджати; багато зарядок блокують заряд вище 50 °C</td>
+<td>BU-410, даташит LP401529 (0…45 °C)</td>
+</tr>
+</tbody>
+</table>
+<p>Діапазони заряду в даташитах відрізняються, тому перевіряй свою
+банку:</p>
+<ul>
+<li>LiPol Battery LP401529 (LiPo): 0…+45 °C.</li>
+<li>Samsung INR18650-30Q (Li-ion): 0…50 °C.</li>
+<li>Grepow GRP333736 (LiHV): 10…45 °C.</li>
+</ul>
+<p><strong>Чому мороз небезпечний:</strong> при заряді нижче нуля на
+аноді осаджується металічний літій (lithium plating). За BU-410 це
+незворотна втрата ємності і безпеки.</p>
+<p><strong>Наскільки знижувати струм при 0…5 °C:</strong> BU-410 не дає
+конкретного числа, тому орієнтир дає даташит банки. Якщо даташита немає,
+консервативна практика, яку пропонує автор цієї довідки, а не джерело:
+0.1–0.2C і тільки дозаряд, а не повний цикл.</p>
+<h1 id="температура-експлуатації-розряду-і-зберігання">4. Температура
+експлуатації (розряду) і зберігання</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Банка</th>
+<th>Розряд</th>
+<th>Зберігання</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Samsung INR18650-30Q</td>
+<td>−20…75 °C</td>
+<td>1.5 року: −30…25 °C; 3 міс.: −30…45 °C; 1 міс.: −30…60 °C</td>
+</tr>
+<tr class="even">
+<td>LiPol Battery LP401529</td>
+<td>−20…+60 °C</td>
+<td>1 рік: −20…+30 °C; 3 міс.: −20…+45 °C; 1 міс.: −20…+60 °C</td>
+</tr>
+<tr class="odd">
+<td>Grepow GRP333736 (LiHV)</td>
+<td>−20…60 °C</td>
+<td>дивись даташит</td>
+</tr>
+</tbody>
+</table>
+<p>На холоді внутрішній опір росте, а ємність падає. За BU-501,
+акумулятор, який при 27 °C дає 100 % ємності, при −18 °C зазвичай віддає
+лише близько 50 %. Ємність повертається, коли банка зігрівається.</p>
+<h1 id="практика-6s-у-холоді">5. Практика: 6S у холоді</h1>
+<ol type="1">
+<li>Занеси пак у тепло і дай йому зігрітися до кімнатної температури,
+перш ніж заряджати. Міряй температуру самого паку, а не повітря.</li>
+<li>Якщо заряджати треба при 0…5 °C, роби це зниженим струмом і лише
+дозаряджай до 25.2 В (4.20 В на банку), не починаючи з повного
+розряду.</li>
+<li>Після польоту дай гарячому паку охолонути нижче 45 °C, краще до
+кімнатної.</li>
+<li>Для звичайного LiPo вибирай у зарядці режим LiPo, а не LiHV. Режим
+LiHV зарядить 6S до 26.1 В, і це перезаряд.</li>
+<li>Заряджай з балансиром і в негорючому мішку або коробці, не залишаючи
+без нагляду.</li>
+</ol>
+<h1 id="джерела">Джерела</h1>
+<ul>
+<li>Battery University, <a
+href="https://batteryuniversity.com/article/bu-409-charging-lithium-ion">BU-409:
+Charging Lithium-ion</a></li>
+<li>Battery University, <a
+href="https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures">BU-410:
+Charging at High and Low Temperatures</a></li>
+<li>Battery University, <a
+href="https://batteryuniversity.com/article/bu-501-discharging-at-high-and-low-temperatures">BU-501:
+Discharging at High and Low Temperatures</a></li>
+<li>Samsung SDI, <a
+href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/samsung_5F00_30q_5F00_data_5F00_sheet.pdf">даташит
+INR18650-30Q</a></li>
+<li>Samsung SDI, <a
+href="https://www.kiwiquads.co.nz/wp-content/uploads/INR18650-25R-datasheet.pdf">даташит
+INR18650-25R</a></li>
+<li>LiPol Battery, <a
+href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/BatteryDataSheet.pdf">даташит
+LP401529 150 mAh LiPo</a></li>
+<li>Grepow, <a
+href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/1108.GRP333736_2D00_3.8V_2D00_385mAh.pdf">даташит
+GRP333736 3.8 V 385 mAh</a></li>
+<li>HobbyKing, <a
+href="https://hobbyking.com/de_de/blog/lipo-battery-voltage-chart-per-cell-what-3-7v-4-2v-3-5v-means">LiPo
+Battery Voltage Chart Per Cell</a></li>
+</ul>
+<p>Ця довідка зведена з наведених джерел станом на 20.12.2026 і не
+замінює даташит конкретного акумулятора.</p>
+</body>
+</html>
