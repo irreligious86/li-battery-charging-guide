@@ -21,7 +21,7 @@ Always check the datasheet of your specific cell. Every figure in the guide link
 ## Build
 
 ```
-pandoc docs/charging-guide-uk.md -s --css docs/style.css --toc --toc-depth=1 -M toc-title="Зміст" -o index.html
+pandoc docs/charging-guide-uk.md -s --css docs/style.css --toc --toc-depth=1 -o index.html
 pandoc docs/charging-guide-uk.md -o guide.docx && soffice --headless --convert-to pdf guide.docx
 ```
 
